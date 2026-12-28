@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update domain once a custom domain is attached in Cloudflare
+Sitemap: https://deepfloor.waghmodesc23-mfg.workers.dev/sitemap.xml
