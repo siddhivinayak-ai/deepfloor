@@ -1,0 +1,409 @@
+@import "tailwindcss";
+
+:root {
+  /* Primary Color System */
+  --color-bg: #ffffff;
+  --color-bg-secondary: #f7f8fa;
+  --color-ink: #0a0a0a;
+  --color-navy: #101827;
+  --color-text-secondary: #64748b;
+  --color-border: #e5e7eb;
+  --color-silver: #aeb8c4;
+  --color-accent: #21c5d9;
+  --color-accent-dim: rgba(33, 197, 217, 0.14);
+  --color-accent-border: rgba(33, 197, 217, 0.42);
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont,
+    sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1200px;
+  --nav-height: 72px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-micro: 200ms;
+  --duration-section: 600ms;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: rgba(33, 197, 217, 0.18);
+    color: var(--color-ink);
+  }
+}
+
+/* Layout container */
+.df-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .df-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .df-container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Technical label */
+.df-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.df-label-dark {
+  color: var(--color-silver);
+}
+
+.df-label-diamond {
+  width: 7px;
+  height: 7px;
+  border: 1.25px solid currentColor;
+  transform: rotate(45deg);
+  display: inline-block;
+  flex-shrink: 0;
+  transition: border-color var(--duration-micro) ease,
+    background-color var(--duration-micro) ease;
+}
+
+.df-label-diamond-accent {
+  border-color: var(--color-accent);
+  background-color: rgba(33, 197, 217, 0.18);
+}
+
+/* Section spacing */
+.df-section {
+  padding-top: 4.25rem;
+  padding-bottom: 4.25rem;
+}
+
+@media (min-width: 768px) {
+  .df-section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .df-section {
+    padding-top: 7.5rem;
+    padding-bottom: 7.5rem;
+  }
+}
+
+/* Typography scale with clamp() */
+.df-hero-title {
+  font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+  line-height: 1.04;
+  font-weight: 500;
+  letter-spacing: -0.032em;
+}
+
+.df-section-title {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.028em;
+}
+
+.df-body-lg {
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+/* Engineered Buttons */
+.df-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.45rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  background-color: var(--color-ink);
+  color: #ffffff;
+  border: 1px solid var(--color-ink);
+  transition: background-color var(--duration-micro) ease,
+    border-color var(--duration-micro) ease, color var(--duration-micro) ease;
+  cursor: pointer;
+}
+
+.df-btn-primary:hover {
+  background-color: #1f2937;
+  border-color: #1f2937;
+}
+
+.df-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.45rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+  transition: border-color var(--duration-micro) ease,
+    background-color var(--duration-micro) ease,
+    color var(--duration-micro) ease;
+  cursor: pointer;
+}
+
+.df-btn-secondary:hover {
+  border-color: var(--color-ink);
+  background-color: var(--color-bg-secondary);
+}
+
+.df-btn-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.45rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1;
+  background-color: #ffffff;
+  color: var(--color-ink);
+  border: 1px solid #ffffff;
+  transition: background-color var(--duration-micro) ease,
+    border-color var(--duration-micro) ease;
+  cursor: pointer;
+}
+
+.df-btn-light:hover {
+  background-color: #f3f4f6;
+  border-color: #f3f4f6;
+}
+
+/* Scroll reveal animations */
+.df-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--duration-section) var(--ease-out-expo),
+    transform var(--duration-section) var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+.df-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.df-reveal-delay-1 {
+  transition-delay: 80ms;
+}
+.df-reveal-delay-2 {
+  transition-delay: 160ms;
+}
+.df-reveal-delay-3 {
+  transition-delay: 240ms;
+}
+.df-reveal-delay-4 {
+  transition-delay: 320ms;
+}
+
+/* Hero isometric grid animations */
+@keyframes df-pulse-node {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes df-grid-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes df-signal-flow {
+  0% {
+    stroke-dashoffset: 120;
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  72% {
+    opacity: 0.8;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes df-vision-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-48px, -24px, 0);
+  }
+}
+
+@keyframes df-tile-breathe {
+  0%,
+  100% {
+    fill-opacity: 0.025;
+  }
+  50% {
+    fill-opacity: 0.14;
+  }
+}
+
+.df-animate-float {
+  animation: df-grid-float 9s ease-in-out infinite;
+}
+
+.df-animate-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: df-pulse-node 4.2s ease-in-out infinite;
+}
+
+.df-animate-node-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: df-pulse-node 5.8s ease-in-out infinite;
+}
+
+.df-animate-signal {
+  stroke-dasharray: 28 92;
+  animation: df-signal-flow 5.5s linear infinite;
+}
+
+.df-animate-tile {
+  animation: df-tile-breathe 6.5s ease-in-out infinite;
+}
+
+.df-animate-vision-grid {
+  animation: df-vision-drift 28s linear infinite;
+}
+
+/* Technical corner brackets for engineered panels */
+.df-corner-ticks {
+  position: relative;
+}
+
+.df-corner-ticks::before,
+.df-corner-ticks::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  border-color: var(--color-ink);
+  opacity: 0.28;
+}
+
+.df-corner-ticks::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.df-corner-ticks::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+/* Subtle section divider with center diamond */
+.df-divider {
+  position: relative;
+  height: 1px;
+  background-color: var(--color-border);
+  width: 100%;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .df-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .df-animate-float,
+  .df-animate-node,
+  .df-animate-node-slow,
+  .df-animate-signal,
+  .df-animate-tile,
+  .df-animate-vision-grid {
+    animation: none !important;
+  }
+}
