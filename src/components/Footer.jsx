@@ -53,6 +53,18 @@ export function Footer() {
                   Connect
                 </a>
               </li>
+              {SITE_CONFIG.contact.linkedinUrl && (
+                <li>
+                  <a
+                    href={SITE_CONFIG.contact.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[var(--color-ink)] transition-colors duration-200"
+                  >
+                    LinkedIn
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 

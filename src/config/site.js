@@ -18,12 +18,10 @@ export const SITE_CONFIG = {
     { id: 'vision', label: 'Vision', href: '#vision' },
   ],
   contact: {
-    // Set to a verified email string (e.g. 'hello@yourdomain.com') to enable direct mailto actions.
-    email: null,
-    emailPlaceholder: 'hello@<verified-domain>',
-    // Set to a verified LinkedIn company URL once live.
-    linkedinUrl: null,
-    linkedinPlaceholder: 'linkedin.com/company/<verified-handle>',
+    // Verified direct contact channels.
+    email: 'deepfloor@gmail.com',
+    // Verified LinkedIn company page.
+    linkedinUrl: 'https://www.linkedin.com/company/deepfloor/',
     // Set to a verified scheduling URL if applicable.
     schedulingUrl: null,
   },

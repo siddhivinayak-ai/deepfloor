@@ -1,14 +1,13 @@
-import { useState } from 'react';
-import { Mail, ArrowUpRight, Info } from 'lucide-react';
+import { Mail, ArrowUpRight } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { useReveal } from '../hooks/useReveal';
 
 export function Contact() {
   const reveal = useReveal();
-  const [showChannelNote, setShowChannelNote] = useState(false);
 
-  const hasVerifiedEmail = Boolean(SITE_CONFIG.contact.email);
-  const hasVerifiedLinkedIn = Boolean(SITE_CONFIG.contact.linkedinUrl);
+  const { email, linkedinUrl } = SITE_CONFIG.contact;
+  const hasVerifiedEmail = Boolean(email);
+  const hasVerifiedLinkedIn = Boolean(linkedinUrl);
 
   return (
     <section
@@ -36,32 +35,18 @@ export function Contact() {
               intelligent industrial operations.
             </p>
 
-            {/* Primary CTA respects verified contact config — never shows a broken link or fake submit */}
+            {/* Direct verified contact actions */}
             <div className="flex flex-wrap items-center gap-3">
-              {hasVerifiedEmail ? (
-                <a
-                  href={`mailto:${SITE_CONFIG.contact.email}`}
-                  className="df-btn-primary"
-                >
+              {hasVerifiedEmail && (
+                <a href={`mailto:${email}`} className="df-btn-primary">
                   <Mail className="w-4 h-4" aria-hidden="true" />
                   <span>Start a Conversation</span>
                 </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => setShowChannelNote((prev) => !prev)}
-                  className="df-btn-primary"
-                  aria-expanded={showChannelNote}
-                  aria-controls="contact-config-note"
-                >
-                  <Mail className="w-4 h-4" aria-hidden="true" />
-                  <span>Start a Conversation</span>
-                </button>
               )}
 
               {hasVerifiedLinkedIn && (
                 <a
-                  href={SITE_CONFIG.contact.linkedinUrl}
+                  href={linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="df-btn-secondary"
@@ -71,21 +56,6 @@ export function Contact() {
                 </a>
               )}
             </div>
-
-            {/* Honest disclosure when contact channels are not yet configured */}
-            {!hasVerifiedEmail && showChannelNote && (
-              <div
-                id="contact-config-note"
-                role="status"
-                className="mt-5 max-w-[52ch] border border-[var(--color-border)] bg-[var(--color-bg-secondary)] p-4 flex items-start gap-3 text-[13px] leading-[1.6] text-[var(--color-text-secondary)]"
-              >
-                <Info className="w-4 h-4 mt-0.5 text-[var(--color-accent)] shrink-0" aria-hidden="true" />
-                <span>
-                  Direct contact channels are being finalized and will be
-                  published here once verified.
-                </span>
-              </div>
-            )}
           </div>
 
           {/* Right: Structured minimal inquiry & channel directory */}
@@ -117,18 +87,39 @@ export function Contact() {
                 </li>
               </ul>
 
-              <div className="pt-5 border-t border-[var(--color-border)] text-[12px] text-[var(--color-text-secondary)] space-y-2">
+              <div className="pt-5 border-t border-[var(--color-border)] text-[12px] text-[var(--color-text-secondary)] space-y-2.5">
                 <div className="flex items-center justify-between gap-4">
                   <span className="uppercase tracking-[0.12em] text-[10px]">Email</span>
-                  <span className="font-mono text-[12px] text-[var(--color-ink)]/75">
-                    {SITE_CONFIG.contact.email ?? 'Coming soon'}
-                  </span>
+                  {hasVerifiedEmail ? (
+                    <a
+                      href={`mailto:${email}`}
+                      className="font-mono text-[12px] text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors truncate"
+                    >
+                      {email}
+                    </a>
+                  ) : (
+                    <span className="font-mono text-[12px] text-[var(--color-ink)]/75">
+                      Coming soon
+                    </span>
+                  )}
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <span className="uppercase tracking-[0.12em] text-[10px]">LinkedIn</span>
-                  <span className="font-mono text-[12px] text-[var(--color-ink)]/75">
-                    {SITE_CONFIG.contact.linkedinUrl ? 'Available' : 'Coming soon'}
-                  </span>
+                  {hasVerifiedLinkedIn ? (
+                    <a
+                      href={linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-[12px] text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors"
+                    >
+                      <span>company/deepfloor</span>
+                      <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span className="font-mono text-[12px] text-[var(--color-ink)]/75">
+                      Coming soon
+                    </span>
+                  )}
                 </div>
               </div>
             </div>
