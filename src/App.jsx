@@ -4,6 +4,7 @@ import { About } from './components/About';
 import { Intelligence } from './components/Intelligence';
 import { Architecture } from './components/Architecture';
 import { Vision } from './components/Vision';
+import { Founder } from './components/Founder';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
@@ -17,6 +18,7 @@ export default function App() {
         <Intelligence />
         <Architecture />
         <Vision />
+        <Founder />
         <Contact />
       </main>
       <Footer />

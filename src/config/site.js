@@ -25,4 +25,10 @@ export const SITE_CONFIG = {
     // Set to a verified scheduling URL if applicable.
     schedulingUrl: null,
   },
+  founder: {
+    name: 'Siddhivinayak Waghmode',
+    role: 'Founder',
+    linkedinUrl: 'https://www.linkedin.com/in/siddhivinayak-waghmode-641b6b241/',
+    photoPath: '/images/founder.jpg',
+  },
 };
